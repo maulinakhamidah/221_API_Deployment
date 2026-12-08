@@ -9,7 +9,7 @@ async function connectDatabase() {
     console.log('[Database] Sinkronisasi tabel (komiks & users) berhasil.');
   } catch (err) {
     console.error('[Database Error] Koneksi database gagal:', err.message);
-    process.exit(1);
+    throw err;
   }
 }
 

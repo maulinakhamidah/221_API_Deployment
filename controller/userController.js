@@ -74,6 +74,17 @@ async function login(req, res) {
       });
     }
 
+    const rawExpires = (
+      process.env.JWT_EXPIRES_IN ||
+      process.env.JWT_EXPIRES ||
+      "1d"
+    ).trim();
+    const expiresIn = /^\d+$/.test(rawExpires)
+      ? Number(rawExpires)
+      : /^\d+(ms|s|m|h|d|w|y)$/i.test(rawExpires)
+      ? rawExpires
+      : "1d";
+
     const token = jwt.sign(
       {
         id: user.id,
@@ -82,7 +93,7 @@ async function login(req, res) {
       process.env.JWT_SECRET,
       // Konfigurasi masa aktif token dari environment variable (default 1 hari)
       {
-        expiresIn: process.env.JWT_EXPIRES_IN || process.env.JWT_EXPIRES || "1d",
+        expiresIn,
       }
     );
 
